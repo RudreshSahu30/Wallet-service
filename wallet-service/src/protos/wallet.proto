@@ -1,0 +1,16 @@
+syntax = "proto3";
+
+package wallet;
+
+service WalletService {
+    rpc Ping(PingRequest) returns (PingResponse);
+}
+
+message PingRequest {
+    string userId = 1;
+}
+
+message PingResponse {
+    string message = 1;
+}
+

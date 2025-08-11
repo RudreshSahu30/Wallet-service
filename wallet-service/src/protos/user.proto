@@ -1,0 +1,55 @@
+syntax = "proto3";
+
+package user;
+
+service UserService {
+  rpc ValidateUser(ValidateUserRequest) returns (ValidateUserResponse);
+  rpc GetUserDetails(GetUserDetailsRequest) returns (GetUserDetailsResponse);
+}
+
+message ValidateUserRequest {
+  string userId = 1;
+  string userEmail = 2;
+}
+
+message ValidateUserResponse {
+  bool success = 1;
+  AuthUserPayloadResponse payload = 2;
+}
+
+message AuthUserPayloadResponse {
+  string userId = 1;
+  string userEmail = 2;
+  string name = 3;
+  string contactNumber = 4;
+  
+}
+
+message GetUserDetailsRequest {
+  string userId = 1;
+  string userEmail = 2;
+  string contactNumber = 3;
+  string upiId = 4;
+}
+
+message GetUserDetailsResponse {
+  bool success = 1;
+  UserResponseDto payload = 2;
+}
+message UserResponseDto {
+  string id = 1;
+  string email = 2;
+  string name = 3;
+  string contactNumber = 4;
+  repeated UpiDetails upiDetails = 5;
+  repeated AccountDetails accountDetails = 6;
+}
+message UpiDetails {
+  string upiId = 1;
+}
+message AccountDetails {
+  string accountNumber = 1;
+  string ifscCode = 2;
+  string bankName = 3;
+  bool isPrimary = 4;
+}

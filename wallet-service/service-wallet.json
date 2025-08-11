@@ -1,0 +1,268 @@
+{
+  "openapi": "3.0.0",
+  "paths": {
+    "/wallet/{userId}": {
+      "post": {
+        "operationId": "WalletController_createWallet",
+        "parameters": [
+          {
+            "name": "userId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Wallet"
+        ]
+      },
+      "get": {
+        "operationId": "WalletController_getWallet",
+        "parameters": [
+          {
+            "name": "userId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Wallet"
+        ]
+      }
+    },
+    "/wallet/add-balance": {
+      "patch": {
+        "operationId": "WalletController_addBalance",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/WalletDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Wallet"
+        ]
+      }
+    },
+    "/wallet/pay-via-wallet": {
+      "patch": {
+        "operationId": "WalletController_payViaWallet",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PayViaWalletRequestDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Pay via wallet successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/WalletResponseDtoResponse"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Pay via wallet Amount",
+        "tags": [
+          "Wallet"
+        ]
+      }
+    },
+    "/health": {
+      "get": {
+        "operationId": "AppController_getHello",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "accessToken": []
+          }
+        ],
+        "tags": [
+          "App"
+        ]
+      }
+    }
+  },
+  "info": {
+    "title": "Wallet Service APIs Specification",
+    "description": "",
+    "version": "1.0",
+    "contact": {}
+  },
+  "tags": [],
+  "servers": [
+    {
+      "url": "/"
+    },
+    {
+      "url": "/ApiGateway"
+    }
+  ],
+  "components": {
+    "securitySchemes": {
+      "accessToken": {
+        "scheme": "bearer",
+        "bearerFormat": "JWT",
+        "type": "http"
+      }
+    },
+    "schemas": {
+      "WalletDto": {
+        "type": "object",
+        "properties": {
+          "amount": {
+            "type": "number",
+            "minimum": 10,
+            "maximum": 10000,
+            "description": "Amount to be debited to the wallet",
+            "example": 1700
+          },
+          "description": {
+            "type": "string",
+            "maxLength": 20,
+            "description": "Description for the debit transaction",
+            "example": "Carbo conduco valeo vir aspicio depromo."
+          }
+        },
+        "required": [
+          "amount"
+        ]
+      },
+      "PayViaWalletRequestDto": {
+        "type": "object",
+        "properties": {
+          "amount": {
+            "type": "number",
+            "minimum": 10,
+            "maximum": 10000,
+            "description": "Amount to be pay to the user",
+            "example": 5909
+          },
+          "description": {
+            "type": "string",
+            "maxLength": 20,
+            "description": "Description for the debit transaction",
+            "example": "Bibo audacia adiuvo ipsum comburo annus aut cursus copiose."
+          },
+          "contactNumber": {
+            "type": "string",
+            "description": "Reciever Phone Number",
+            "example": "380-810-1654 x16615"
+          },
+          "receiverUpiId": {
+            "type": "string",
+            "description": "Reciever UPI ID",
+            "example": "john.doe@upi"
+          }
+        },
+        "required": [
+          "amount"
+        ]
+      },
+      "WalletResponseDto": {
+        "type": "object",
+        "properties": {
+          "userId": {
+            "type": "string",
+            "description": "User Id",
+            "example": "55879a7d-9ea5-454e-baae-c6348660dbbe"
+          },
+          "balance": {
+            "type": "number",
+            "description": "Wallet balance",
+            "example": 5912486276340149
+          },
+          "walletId": {
+            "type": "string",
+            "description": "wallet Id",
+            "example": "dfde13a8-584f-4508-9147-d50498921a40"
+          }
+        },
+        "required": [
+          "userId",
+          "balance",
+          "walletId"
+        ]
+      },
+      "WalletResponseDtoResponse": {
+        "type": "object",
+        "properties": {
+          "statusCode": {
+            "type": "number",
+            "description": "HTTP Status code",
+            "example": 200
+          },
+          "timestamp": {
+            "type": "string",
+            "description": "Timestamp of the response",
+            "example": "2025-08-01T13:40:02.006Z"
+          },
+          "message": {
+            "type": "string",
+            "description": "Response message",
+            "example": "Success"
+          },
+          "data": {
+            "description": "Response data",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/WalletResponseDto"
+              }
+            ]
+          }
+        },
+        "required": [
+          "statusCode",
+          "timestamp",
+          "message",
+          "data"
+        ]
+      }
+    }
+  }
+}
